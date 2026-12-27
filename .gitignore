@@ -1,0 +1,30 @@
+# Python & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Build & Dist Artifacts (PyInstaller)
+build/
+dist/
+*.spec.bak
+
+# Databases & Runtime logs
+briefing.db
+briefing.db-journal
+daily.log
+briefings/
+
+# Tests & IDE
+.pytest_cache/
+.streamlit/
+.idea/
+.vscode/
+.DS_Store
+**/.DS_Store

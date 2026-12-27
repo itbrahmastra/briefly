@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Personal Technology &amp; Scientific Intelligence Portal</title>
+  </head>
+  <body>
+    <outline text="01 - AI, LLMs &amp; Machine Learning" title="01 - AI, LLMs &amp; Machine Learning">
+      <outline text="OpenAI News" title="OpenAI News" type="rss" xmlUrl="https://openai.com/news/rss.xml" htmlUrl="https://openai.com/news/rss.xml"/>
+      <outline text="Google DeepMind" title="Google DeepMind" type="rss" xmlUrl="https://deepmind.google/blog/rss.xml" htmlUrl="https://deepmind.google/blog/rss.xml"/>
+      <outline text="Google Research" title="Google Research" type="rss" xmlUrl="https://research.google/blog/rss/" htmlUrl="https://research.google/blog/rss/"/>
+      <outline text="Hugging Face" title="Hugging Face" type="rss" xmlUrl="https://huggingface.co/blog/feed.xml" htmlUrl="https://huggingface.co/blog/feed.xml"/>
+      <outline text="Microsoft Research" title="Microsoft Research" type="rss" xmlUrl="https://www.microsoft.com/en-us/research/feed/" htmlUrl="https://www.microsoft.com/en-us/research/feed/"/>
+      <outline text="Lil'Log (Lilian Weng)" title="Lil'Log (Lilian Weng)" type="rss" xmlUrl="https://newsletter.lilianweng.github.io/index.xml" htmlUrl="https://lilianweng.github.io/"/>
+      <outline text="Ahead of AI (Sebastian Raschka)" title="Ahead of AI (Sebastian Raschka)" type="rss" xmlUrl="https://magazine.sebastianraschka.com/feed" htmlUrl="https://magazine.sebastianraschka.com/"/>
+      <outline text="The Gradient" title="The Gradient" type="rss" xmlUrl="https://thegradient.pub/rss/" htmlUrl="https://thegradient.pub/"/>
+      <outline text="Berkeley AI Research (BAIR)" title="Berkeley AI Research (BAIR)" type="rss" xmlUrl="https://bair.berkeley.edu/blog/feed.xml" htmlUrl="https://bair.berkeley.edu/blog/"/>
+      <outline text="Stanford HAI" title="Stanford HAI" type="rss" xmlUrl="https://hai.stanford.edu/news/rss.xml" htmlUrl="https://hai.stanford.edu/"/>
+      <outline text="Interconnects (Nathan Lambert)" title="Interconnects (Nathan Lambert)" type="rss" xmlUrl="https://www.interconnects.ai/feed" htmlUrl="https://www.interconnects.ai/"/>
+      <outline text="Latent Space" title="Latent Space" type="rss" xmlUrl="https://www.latent.space/feed" htmlUrl="https://www.latent.space/"/>
+      <outline text="Simon Willison" title="Simon Willison" type="rss" xmlUrl="https://simonwillison.net/atom/everything/" htmlUrl="https://simonwillison.net/atom/everything/"/>
+      <outline text="Jay Alammar" title="Jay Alammar" type="rss" xmlUrl="https://jalammar.github.io/feed.xml" htmlUrl="https://jalammar.github.io/"/>
+      <outline text="MIT News - Artificial Intelligence" title="MIT News - Artificial Intelligence" type="rss" xmlUrl="https://news.mit.edu/rss/topic/artificial-intelligence2" htmlUrl="https://news.mit.edu/topic/artificial-intelligence2"/>
+      <outline text="arXiv - Artificial Intelligence" title="arXiv - Artificial Intelligence" type="rss" xmlUrl="https://rss.arxiv.org/rss/cs.AI" htmlUrl="https://rss.arxiv.org/rss/cs.AI"/>
+      <outline text="arXiv - Machine Learning" title="arXiv - Machine Learning" type="rss" xmlUrl="https://rss.arxiv.org/rss/cs.LG" htmlUrl="https://rss.arxiv.org/rss/cs.LG"/>
+      <outline text="arXiv - NLP" title="arXiv - NLP" type="rss" xmlUrl="https://rss.arxiv.org/rss/cs.CL" htmlUrl="https://rss.arxiv.org/rss/cs.CL"/>
+      <outline text="arXiv - Computer Vision" title="arXiv - Computer Vision" type="rss" xmlUrl="https://rss.arxiv.org/rss/cs.CV" htmlUrl="https://rss.arxiv.org/rss/cs.CV"/>
+    </outline>
+    <outline text="02 - Cybersecurity, Hacking &amp; Breaches" title="02 - Cybersecurity, Hacking &amp; Breaches">
+      <outline text="Krebs on Security" title="Krebs on Security" type="rss" xmlUrl="https://krebsonsecurity.com/feed/" htmlUrl="https://krebsonsecurity.com/feed/"/>
+      <outline text="The Hacker News" title="The Hacker News" type="rss" xmlUrl="https://feeds.feedburner.com/TheHackersNews" htmlUrl="https://thehackernews.com/"/>
+      <outline text="BleepingComputer" title="BleepingComputer" type="rss" xmlUrl="https://www.bleepingcomputer.com/feed/" htmlUrl="https://www.bleepingcomputer.com/feed/"/>
+      <outline text="Google Project Zero" title="Google Project Zero" type="rss" xmlUrl="https://googleprojectzero.blogspot.com/feeds/posts/default" htmlUrl="https://googleprojectzero.blogspot.com/"/>
+      <outline text="Schneier on Security" title="Schneier on Security" type="rss" xmlUrl="https://www.schneier.com/feed/" htmlUrl="https://www.schneier.com/feed/"/>
+      <outline text="CISA Cybersecurity Advisories" title="CISA Cybersecurity Advisories" type="rss" xmlUrl="https://www.cisa.gov/cybersecurity-advisories/all.xml" htmlUrl="https://www.cisa.gov/cybersecurity-advisories/all"/>
+      <outline text="SANS Internet Storm Center" title="SANS Internet Storm Center" type="rss" xmlUrl="https://isc.sans.edu/rssfeed.xml" htmlUrl="https://isc.sans.edu/"/>
+      <outline text="Unit 42 (Palo Alto Networks)" title="Unit 42 (Palo Alto Networks)" type="rss" xmlUrl="https://unit42.paloaltonetworks.com/feed/" htmlUrl="https://unit42.paloaltonetworks.com/"/>
+      <outline text="SentinelOne Labs" title="SentinelOne Labs" type="rss" xmlUrl="https://www.sentinelone.com/labs/feed/" htmlUrl="https://www.sentinelone.com/labs/"/>
+      <outline text="Google Security Blog" title="Google Security Blog" type="rss" xmlUrl="https://security.googleblog.com/atom.xml" htmlUrl="https://security.googleblog.com/atom.xml"/>
+      <outline text="Microsoft Threat Intelligence" title="Microsoft Threat Intelligence" type="rss" xmlUrl="https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/feed/" htmlUrl="https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/"/>
+      <outline text="Troy Hunt (Have I Been Pwned)" title="Troy Hunt (Have I Been Pwned)" type="rss" xmlUrl="https://www.troyhunt.com/rss/" htmlUrl="https://www.troyhunt.com/"/>
+      <outline text="Check Point Research" title="Check Point Research" type="rss" xmlUrl="https://research.checkpoint.com/feed/" htmlUrl="https://research.checkpoint.com/feed/"/>
+      <outline text="Sophos X-Ops" title="Sophos X-Ops" type="rss" xmlUrl="https://www.sophos.com/en-us/category/threat-research/feed" htmlUrl="https://www.sophos.com/en-us/category/threat-research/feed"/>
+      <outline text="The DFIR Report" title="The DFIR Report" type="rss" xmlUrl="https://thedfirreport.com/feed/" htmlUrl="https://thedfirreport.com/feed/"/>
+      <outline text="PortSwigger Research" title="PortSwigger Research" type="rss" xmlUrl="https://portswigger.net/research/rss" htmlUrl="https://portswigger.net/research/rss"/>
+      <outline text="Dark Reading" title="Dark Reading" type="rss" xmlUrl="https://www.darkreading.com/rss.xml" htmlUrl="https://www.darkreading.com/"/>
+      <outline text="SecurityWeek" title="SecurityWeek" type="rss" xmlUrl="https://www.securityweek.com/feed/" htmlUrl="https://www.securityweek.com/"/>
+      <outline text="Citizen Lab" title="Citizen Lab" type="rss" xmlUrl="https://citizenlab.ca/feed/" htmlUrl="https://citizenlab.ca/"/>
+      <outline text="Red Canary Threat Research" title="Red Canary Threat Research" type="rss" xmlUrl="https://redcanary.com/blog/feed/" htmlUrl="https://redcanary.com/blog/"/>
+    </outline>
+    <outline text="03 - Networking &amp; Internet Infrastructure" title="03 - Networking &amp; Internet Infrastructure">
+      <outline text="Cloudflare Blog" title="Cloudflare Blog" type="rss" xmlUrl="https://blog.cloudflare.com/rss/" htmlUrl="https://blog.cloudflare.com/rss/"/>
+      <outline text="Tailscale Blog" title="Tailscale Blog" type="rss" xmlUrl="https://tailscale.com/blog/index.xml" htmlUrl="https://tailscale.com/blog/"/>
+      <outline text="APNIC Blog" title="APNIC Blog" type="rss" xmlUrl="https://blog.apnic.net/feed/" htmlUrl="https://blog.apnic.net/feed/"/>
+      <outline text="RIPE Labs" title="RIPE Labs" type="rss" xmlUrl="https://labs.ripe.net/feed/" htmlUrl="https://labs.ripe.net/feed/"/>
+      <outline text="Packet Pushers" title="Packet Pushers" type="rss" xmlUrl="https://packetpushers.net/feed/" htmlUrl="https://packetpushers.net/"/>
+      <outline text="Fastly Blog" title="Fastly Blog" type="rss" xmlUrl="https://www.fastly.com/blog/rss" htmlUrl="https://www.fastly.com/blog"/>
+      <outline text="Cisco Networking Blog" title="Cisco Networking Blog" type="rss" xmlUrl="https://blogs.cisco.com/networking/feed" htmlUrl="https://blogs.cisco.com/networking"/>
+      <outline text="Daniel Stenberg (cURL, HTTP/3)" title="Daniel Stenberg (cURL, HTTP/3)" type="rss" xmlUrl="https://daniel.haxx.se/blog/feed/" htmlUrl="https://daniel.haxx.se/blog/"/>
+      <outline text="Internet Society (ISOC)" title="Internet Society (ISOC)" type="rss" xmlUrl="https://www.internetsociety.org/feed/" htmlUrl="https://www.internetsociety.org/"/>
+      <outline text="Ivan Pepelnjak (ipSpace)" title="Ivan Pepelnjak (ipSpace)" type="rss" xmlUrl="https://blog.ipspace.net/atom.xml" htmlUrl="https://blog.ipspace.net/"/>
+    </outline>
+    <outline text="04 - Medical Breakthroughs &amp; Healthcare AI" title="04 - Medical Breakthroughs &amp; Healthcare AI">
+      <outline text="Nature Medicine" title="Nature Medicine" type="rss" xmlUrl="https://www.nature.com/nm.rss" htmlUrl="https://www.nature.com/nm.rss"/>
+      <outline text="New England Journal of Medicine" title="New England Journal of Medicine" type="rss" xmlUrl="https://www.nejm.org/action/showFeed?type=etoc&amp;feed=rss&amp;jc=nejm" htmlUrl="https://www.nejm.org/"/>
+      <outline text="The Lancet" title="The Lancet" type="rss" xmlUrl="https://www.thelancet.com/rssfeed/lancet_current.xml" htmlUrl="https://www.thelancet.com/"/>
+      <outline text="STAT News" title="STAT News" type="rss" xmlUrl="https://www.statnews.com/feed/" htmlUrl="https://www.statnews.com/"/>
+      <outline text="Science Translational Medicine" title="Science Translational Medicine" type="rss" xmlUrl="https://www.science.org/action/showFeed?type=etoc&amp;feed=rss&amp;jc=stm" htmlUrl="https://www.science.org/journal/stm"/>
+      <outline text="NIH News Releases" title="NIH News Releases" type="rss" xmlUrl="https://www.nih.gov/news-events/news-releases/feed.xml" htmlUrl="https://www.nih.gov/news-events/news-releases"/>
+      <outline text="Fierce Biotech" title="Fierce Biotech" type="rss" xmlUrl="https://www.fiercebiotech.com/rss/biotech.xml" htmlUrl="https://www.fiercebiotech.com/"/>
+      <outline text="Medical Xpress" title="Medical Xpress" type="rss" xmlUrl="https://medicalxpress.com/rss-feed/" htmlUrl="https://medicalxpress.com/"/>
+      <outline text="JMIR" title="JMIR" type="rss" xmlUrl="https://www.jmir.org/feed/atom" htmlUrl="https://www.jmir.org/feed/atom"/>
+      <outline text="ScienceDaily - Health &amp; Medicine" title="ScienceDaily - Health &amp; Medicine" type="rss" xmlUrl="https://www.sciencedaily.com/rss/health_medicine.xml" htmlUrl="https://www.sciencedaily.com/news/health_medicine/"/>
+    </outline>
+    <outline text="05 - Robotics &amp; Autonomous Systems" title="05 - Robotics &amp; Autonomous Systems">
+      <outline text="IEEE Spectrum - Robotics" title="IEEE Spectrum - Robotics" type="rss" xmlUrl="https://spectrum.ieee.org/feeds/topic/robotics.rss" htmlUrl="https://spectrum.ieee.org/topic/robotics/"/>
+      <outline text="The Robot Report" title="The Robot Report" type="rss" xmlUrl="https://www.therobotreport.com/feed/" htmlUrl="https://www.therobotreport.com/feed/"/>
+      <outline text="RoboHub" title="RoboHub" type="rss" xmlUrl="https://robohub.org/feed/" htmlUrl="https://robohub.org/"/>
+      <outline text="Boston Dynamics" title="Boston Dynamics" type="rss" xmlUrl="https://bostondynamics.com/feed/" htmlUrl="https://bostondynamics.com/"/>
+      <outline text="Robotics Business Review" title="Robotics Business Review" type="rss" xmlUrl="https://www.roboticsbusinessreview.com/feed/" htmlUrl="https://www.roboticsbusinessreview.com/"/>
+      <outline text="ROS Discourse" title="ROS Discourse" type="rss" xmlUrl="https://discourse.ros.org/posts.rss" htmlUrl="https://discourse.ros.org/"/>
+      <outline text="arXiv - Robotics" title="arXiv - Robotics" type="rss" xmlUrl="https://rss.arxiv.org/rss/cs.RO" htmlUrl="https://rss.arxiv.org/rss/cs.RO"/>
+    </outline>
+    <outline text="06 - Science &amp; Fundamental Research" title="06 - Science &amp; Fundamental Research">
+      <outline text="Nature" title="Nature" type="rss" xmlUrl="https://www.nature.com/nature.rss" htmlUrl="https://www.nature.com/nature.rss"/>
+      <outline text="ScienceDaily" title="ScienceDaily" type="rss" xmlUrl="https://www.sciencedaily.com/rss/all.xml" htmlUrl="https://www.sciencedaily.com/rss/all.xml"/>
+      <outline text="Quanta Magazine" title="Quanta Magazine" type="rss" xmlUrl="https://www.quantamagazine.org/feed/" htmlUrl="https://www.quantamagazine.org/feed/"/>
+      <outline text="Phys.org" title="Phys.org" type="rss" xmlUrl="https://phys.org/rss-feed/" htmlUrl="https://phys.org/rss-feed/"/>
+      <outline text="NASA" title="NASA" type="rss" xmlUrl="https://www.nasa.gov/feed/" htmlUrl="https://www.nasa.gov/feed/"/>
+      <outline text="arXiv - Physics" title="arXiv - Physics" type="rss" xmlUrl="https://rss.arxiv.org/rss/physics" htmlUrl="https://rss.arxiv.org/rss/physics"/>
+      <outline text="arXiv - Quantum Physics" title="arXiv - Quantum Physics" type="rss" xmlUrl="https://rss.arxiv.org/rss/quant-ph" htmlUrl="https://rss.arxiv.org/rss/quant-ph"/>
+    </outline>
+    <outline text="07 - Engineering, Cloud &amp; Computing" title="07 - Engineering, Cloud &amp; Computing">
+      <outline text="GitHub Blog" title="GitHub Blog" type="rss" xmlUrl="https://github.blog/feed/" htmlUrl="https://github.blog/feed/"/>
+      <outline text="Hacker News Front Page" title="Hacker News Front Page" type="rss" xmlUrl="https://hnrss.org/frontpage" htmlUrl="https://hnrss.org/frontpage"/>
+      <outline text="InfoQ" title="InfoQ" type="rss" xmlUrl="https://feed.infoq.com/" htmlUrl="https://feed.infoq.com/"/>
+      <outline text="The New Stack" title="The New Stack" type="rss" xmlUrl="https://thenewstack.io/feed/" htmlUrl="https://thenewstack.io/feed/"/>
+      <outline text="CNCF" title="CNCF" type="rss" xmlUrl="https://www.cncf.io/feed/" htmlUrl="https://www.cncf.io/feed/"/>
+      <outline text="Kubernetes Blog" title="Kubernetes Blog" type="rss" xmlUrl="https://kubernetes.io/feed.xml" htmlUrl="https://kubernetes.io/feed.xml"/>
+      <outline text="Docker Blog" title="Docker Blog" type="rss" xmlUrl="https://www.docker.com/feed/" htmlUrl="https://www.docker.com/feed/"/>
+      <outline text="AWS Machine Learning Blog" title="AWS Machine Learning Blog" type="rss" xmlUrl="https://aws.amazon.com/blogs/machine-learning/feed/" htmlUrl="https://aws.amazon.com/blogs/machine-learning/feed/"/>
+      <outline text="MIT Technology Review" title="MIT Technology Review" type="rss" xmlUrl="https://www.technologyreview.com/feed/" htmlUrl="https://www.technologyreview.com/feed/"/>
+    </outline>
+  </body>
+</opml>

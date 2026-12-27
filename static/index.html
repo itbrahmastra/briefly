@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Briefly — Reeder</title>
+  <link rel="icon" type="image/png" href="/static/icon.png">
+  <link rel="apple-touch-icon" href="/static/icon.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="theme-system font-sans font-size-md">
+  <!-- macOS Unified App Window -->
+  <div class="window-shell">
+
+    <!-- PANE 1: SIDEBAR -->
+    <aside class="sidebar-pane" id="sidebarPane">
+      <!-- Window Controls (macOS Traffic Light Area) -->
+      <div class="window-traffic-lights" aria-hidden="true">
+        <span class="traffic-light close"></span>
+        <span class="traffic-light minimize"></span>
+        <span class="traffic-light zoom"></span>
+      </div>
+
+      <!-- App Header & Global Actions -->
+      <div class="sidebar-header">
+        <div class="app-brand">
+          <img src="/static/icon.png" class="app-icon-img" alt="Briefly Logo">
+          <div class="brand-text">
+            <h2>Briefly</h2>
+            <span class="feed-status" id="sidebarStatus">Updated</span>
+          </div>
+        </div>
+        <button class="btn-icon" id="btnRefresh" title="Refresh Feeds (R)" aria-label="Refresh Feeds">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        </button>
+      </div>
+
+      <!-- Quick / Smart Sections -->
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Views</div>
+        <ul class="nav-list">
+          <li class="nav-item active" data-view="all" id="navAll">
+            <span class="nav-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+            </span>
+            <span class="nav-title">All Articles</span>
+            <span class="nav-badge" id="badgeAll">0</span>
+          </li>
+          <li class="nav-item" data-view="unread" id="navUnread">
+            <span class="nav-icon dot-icon"></span>
+            <span class="nav-title">Unread</span>
+            <span class="nav-badge badge-unread" id="badgeUnread">0</span>
+          </li>
+          <li class="nav-item" data-view="starred" id="navStarred">
+            <span class="nav-icon">
+              <svg class="icon star-gold" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </span>
+            <span class="nav-title">Starred</span>
+            <span class="nav-badge" id="badgeStarred">0</span>
+          </li>
+          <li class="nav-item special-briefing" data-view="briefing" id="navBriefing">
+            <span class="nav-icon">✨</span>
+            <span class="nav-title">Daily Briefing</span>
+            <span class="nav-badge badge-ai">Report</span>
+          </li>
+        </ul>
+
+        <!-- Categories Folders -->
+        <div class="nav-group-label" style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Categories</span>
+          <span class="group-count" id="categoriesCount"></span>
+        </div>
+        <ul class="nav-list" id="categoryList">
+          <!-- Populated by JavaScript -->
+        </ul>
+
+        <!-- Feed Sources -->
+        <div class="nav-group-label" style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px;">
+          <span>Subscriptions</span>
+          <span class="group-count" id="sourcesCount"></span>
+        </div>
+        <ul class="nav-list feeds-sublist" id="sourceList">
+          <!-- Populated by JavaScript -->
+        </ul>
+      </nav>
+
+      <!-- Sidebar Bottom Toolbar -->
+      <div class="sidebar-footer">
+        <button class="footer-btn" id="btnMarkAllRead" title="Mark All Read (Shift+A)">
+          <svg class="icon sm" viewBox="0 0 24 24"><path d="M0.41 13.41L6 19l1.41-1.42L1.83 12m22.24-5.66L12 18.34l-4.24-4.25 1.41-1.41L12 15.51l10.83-10.82z"/></svg>
+          <span>Mark Read</span>
+        </button>
+        <button class="footer-btn" id="btnSettings" title="Settings & LLM">
+          <svg class="icon sm" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          <span>Preferences</span>
+        </button>
+        <button class="footer-btn" id="btnHelp" title="Shortcuts (?)">
+          <svg class="icon sm" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- PANE 2: ARTICLE LIST -->
+    <section class="list-pane" id="listPane">
+      <!-- Search & Filters Toolbar -->
+      <div class="list-toolbar">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input type="text" id="searchInput" placeholder="Search articles... (/)" autocomplete="off">
+          <button class="clear-btn" id="btnClearSearch" title="Clear">✕</button>
+        </div>
+
+        <div class="filter-row">
+          <!-- Segmented Filter Control -->
+          <div class="segmented-control" id="filterSegment">
+            <button class="segment-btn active" data-filter="all">All</button>
+            <button class="segment-btn" data-filter="unread">Unread</button>
+            <button class="segment-btn" data-filter="starred">Starred</button>
+          </div>
+
+          <!-- Sort Select -->
+          <div class="sort-control">
+            <select id="sortSelect" title="Sort order">
+              <option value="published">Newest</option>
+              <option value="priority">Priority</option>
+              <option value="score">Score</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="list-context-bar" id="listContextBar">
+          <span class="context-label" id="contextLabel">All Articles</span>
+          <span class="context-count" id="contextCount">0 items</span>
+        </div>
+      </div>
+
+      <!-- Article Cards Stream -->
+      <div class="article-cards-container" id="articleList">
+        <!-- Rendered by JavaScript -->
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading intelligence feed...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANE 3: READER VIEW / ARTICLE DETAIL -->
+    <main class="reader-pane" id="readerPane">
+      <!-- Reader Toolbar -->
+      <div class="reader-toolbar">
+        <div class="toolbar-left">
+          <button class="btn-tool" id="btnToggleSidebar" title="Toggle Sidebar">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+          </button>
+          <button class="btn-tool" id="btnToggleStar" title="Toggle Star (S)">
+            <svg class="icon" id="starIcon" viewBox="0 0 24 24"><path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg>
+          </button>
+          <button class="btn-tool" id="btnToggleRead" title="Toggle Read/Unread (M)">
+            <span class="read-indicator-icon"></span>
+          </button>
+          <button class="btn-tool" id="btnOpenBrowser" title="Open Original URL in Safari (O)">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </button>
+          <button class="btn-tool" id="btnCopyLink" title="Copy Link">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          </button>
+        </div>
+
+        <div class="toolbar-center">
+          <button class="btn-ai-briefing" id="btnSummarizeArticle" title="Generate AI Intelligence Briefing (B)">
+            <span class="ai-sparkle">✨</span>
+            <span id="summarizeBtnText">AI Briefing</span>
+          </button>
+        </div>
+
+        <div class="toolbar-right">
+          <!-- Full Reader Mode / Complete Feed Toggle -->
+          <button class="btn-tool mode-active" id="btnFullReaderMode" title="Toggle Full Content Extraction / Complete Feed">
+            <span class="reader-mode-label">100% Feed</span>
+          </button>
+          <!-- Font Settings -->
+          <div class="font-controls">
+            <button class="btn-tool sm" id="btnFontDecr" title="Smaller Font">A-</button>
+            <button class="btn-tool sm" id="btnFontIncr" title="Larger Font">A+</button>
+            <select id="fontFamilySelect" class="font-select" title="Typography">
+              <option value="font-sans">SF Pro (Sans)</option>
+              <option value="font-serif">New York (Serif)</option>
+              <option value="font-mono">SF Mono</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Reader Scroll Area -->
+      <div class="reader-scroll-view" id="readerScrollView">
+        <div class="reader-content-wrap" id="readerContentWrap">
+          <!-- Empty State -->
+          <div class="reader-empty-state" id="readerEmptyState">
+            <div class="empty-icon">📖</div>
+            <h3>No Article Selected</h3>
+            <p>Select an article from the list or press <kbd>j</kbd> / <kbd>k</kbd> to begin reading.</p>
+          </div>
+
+          <!-- Active Article Viewer (Hidden initially) -->
+          <article class="article-detail" id="articleDetail" style="display: none;">
+            <!-- Article Header -->
+            <header class="detail-header">
+              <div class="detail-meta-row">
+                <span class="detail-source" id="detailSource">Source</span>
+                <span class="meta-dot">·</span>
+                <span class="detail-date" id="detailDate">Date</span>
+                <span class="meta-dot">·</span>
+                <span class="detail-category-badge" id="detailCategory">Category</span>
+                <span class="detail-priority-badge" id="detailPriority">P1</span>
+              </div>
+              <h1 class="detail-title" id="detailTitle">Article Title</h1>
+              <div class="detail-url-row">
+                <a href="#" target="_blank" rel="noopener noreferrer" id="detailUrlLink" class="detail-url-link">
+                  <span id="detailUrlText">https://...</span>
+                  <svg class="icon xs" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                </a>
+              </div>
+            </header>
+
+            <!-- AI Intelligence Briefing Card -->
+            <div class="ai-briefing-card" id="aiBriefingCard" style="display: none;">
+              <div class="briefing-header">
+                <div class="briefing-title-wrap">
+                  <span class="briefing-sparkle">✨</span>
+                  <h4>AI Intelligence Briefing</h4>
+                </div>
+                <div class="briefing-badge" id="briefingModelBadge">Local Model</div>
+              </div>
+              <div class="briefing-body" id="briefingCardBody">
+                <!-- Formatted summary inserted here -->
+              </div>
+            </div>
+
+            <!-- Complete Article Body (Trafilatura 100% extraction) -->
+            <div class="article-body-content" id="articleBodyContent">
+              <!-- Rendered extracted content -->
+            </div>
+          </article>
+
+          <!-- Daily Executive Briefing Viewer (Hidden initially) -->
+          <div class="briefing-view-container" id="briefingViewContainer" style="display: none;">
+            <div class="briefing-view-header">
+              <div class="briefing-view-title">
+                <h2>🧠 Daily Intelligence Briefing</h2>
+                <p class="subtitle">Generated executive synthesis categorized by domain and priority.</p>
+              </div>
+              <div class="briefing-actions">
+                <button class="btn-primary" id="btnGenerateBriefingNow">
+                  <span>↻ Generate New Briefing</span>
+                </button>
+                <button class="btn-secondary" id="btnDownloadBriefingMd">
+                  <span>Download .md</span>
+                </button>
+              </div>
+            </div>
+            <div class="briefing-markdown-content" id="briefingMarkdownContent">
+              <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Generating intelligence briefing report...</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- PREFERENCES / SETTINGS MODAL -->
+  <div class="modal-overlay" id="settingsModal" style="display: none;">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Preferences &amp; LLM Configuration</h3>
+        <button class="btn-close-modal" id="btnCloseSettings">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label class="setting-label">Theme Appearance</label>
+          <div class="segmented-control" id="themeSegment">
+            <button class="segment-btn active" data-theme="theme-system">System</button>
+            <button class="segment-btn" data-theme="theme-dark">Dark</button>
+            <button class="segment-btn" data-theme="theme-light">Light</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">AI Briefing Provider</label>
+          <select id="settingProvider" class="form-input">
+            <option value="ollama">Local Ollama (Free, Private, No Key)</option>
+            <option value="openai">OpenAI / Compatible API (Cloud)</option>
+          </select>
+          <p class="setting-hint">Choose between your local Ollama instance or cloud OpenAI models.</p>
+        </div>
+
+        <!-- Ollama Options -->
+        <div id="ollamaSettings">
+          <div class="setting-group">
+            <label class="setting-label">Ollama Host URL</label>
+            <input type="text" id="settingOllamaUrl" class="form-input" value="http://localhost:11434">
+          </div>
+          <div class="setting-group">
+            <label class="setting-label">Ollama Model</label>
+            <input type="text" id="settingOllamaModel" class="form-input" value="llama3.1" placeholder="e.g. llama3.1, mistral, deepseek-r1">
+          </div>
+        </div>
+
+        <!-- OpenAI Options -->
+        <div id="openaiSettings" style="display: none;">
+          <div class="setting-group">
+            <label class="setting-label">OpenAI API Key</label>
+            <input type="password" id="settingOpenAiKey" class="form-input" placeholder="sk-...">
+          </div>
+          <div class="setting-group">
+            <label class="setting-label">OpenAI Model</label>
+            <input type="text" id="settingOpenAiModel" class="form-input" value="gpt-4o-mini" placeholder="gpt-4o-mini, gpt-4o">
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Default Fetch Window</label>
+          <select id="settingFetchDays" class="form-input">
+            <option value="1">Last 24 Hours</option>
+            <option value="2" selected>Last 2 Days</option>
+            <option value="3">Last 3 Days</option>
+            <option value="7">Last 7 Days</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="btnSaveSettings">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEYBOARD SHORTCUTS MODAL -->
+  <div class="modal-overlay" id="helpModal" style="display: none;">
+    <div class="modal-sheet shortcuts-sheet">
+      <div class="modal-header">
+        <h3>Keyboard Navigation &amp; Shortcuts</h3>
+        <button class="btn-close-modal" id="btnCloseHelp">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcuts-grid">
+          <div class="shortcut-row"><kbd>J</kbd> or <kbd>↓</kbd> <span>Next article</span></div>
+          <div class="shortcut-row"><kbd>K</kbd> or <kbd>↑</kbd> <span>Previous article</span></div>
+          <div class="shortcut-row"><kbd>S</kbd> <span>Toggle star / bookmark</span></div>
+          <div class="shortcut-row"><kbd>M</kbd> or <kbd>U</kbd> <span>Toggle read / unread</span></div>
+          <div class="shortcut-row"><kbd>B</kbd> <span>Generate AI Briefing</span></div>
+          <div class="shortcut-row"><kbd>O</kbd> <span>Open in Safari / browser</span></div>
+          <div class="shortcut-row"><kbd>R</kbd> <span>Refresh all RSS feeds</span></div>
+          <div class="shortcut-row"><kbd>/</kbd> <span>Focus search input</span></div>
+          <div class="shortcut-row"><kbd>Shift + A</kbd> <span>Mark all as read</span></div>
+          <div class="shortcut-row"><kbd>?</kbd> <span>Toggle this shortcuts guide</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Client Application Script -->
+  <script src="/static/app.js"></script>
+</body>
+</html>
